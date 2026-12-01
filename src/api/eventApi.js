@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:5000/api/events";
+
+const API_URL = "https://cultural-committee-management.onrender.com/api/events";
 
 export const getAllEvents = async () => {
   try {
