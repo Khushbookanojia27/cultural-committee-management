@@ -1,5 +1,5 @@
 
-const API_URL = "https://cultural-committee-management.onrender.com/api/events";
+const API_URL = `${(import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "")}/events`;
 
 export const getAllEvents = async () => {
   try {
