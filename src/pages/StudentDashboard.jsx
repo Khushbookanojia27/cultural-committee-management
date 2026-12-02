@@ -109,6 +109,7 @@ export default function StudentDashboard() {
   const [toast, setToast] = useState({ show: false, message: '' });
   const [modalOpen, setModalOpen] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [editFormData, setEditFormData] = useState({
     name: studentUser?.name || '',
     phone: studentUser?.phone || '',
@@ -1157,6 +1158,9 @@ export default function StudentDashboard() {
             width: 100%;
             max-width: 500px;
           }
+          .mobile-menu-toggle {
+            display: none;
+          }
           .modal-header {
             display: flex;
             justify-content: space-between;
@@ -1231,6 +1235,42 @@ export default function StudentDashboard() {
               grid-template-columns: 1fr;
             }
             .sidebar {
+              position: sticky;
+              top: 0;
+              z-index: 20;
+              display: block;
+              min-height: 0;
+              padding: 14px 16px;
+            }
+            .logo {
+              align-items: center;
+              margin-bottom: 0;
+            }
+            .logo-text h3 {
+              font-size: 15px;
+            }
+            .mobile-menu-toggle {
+              display: inline-flex;
+              width: 44px;
+              height: 44px;
+              flex-shrink: 0;
+              align-items: center;
+              justify-content: center;
+              border: 1px solid rgba(255,255,255,.25);
+              border-radius: 10px;
+              background: rgba(255,255,255,.08);
+              color: white;
+              font-size: 22px;
+              cursor: pointer;
+            }
+            .sidebar .nav {
+              display: none;
+              margin: 14px 0 0;
+            }
+            .sidebar.mobile-open .nav {
+              display: flex;
+            }
+            .sidebar .user-card {
               display: none;
             }
             .stats-grid {
@@ -1239,26 +1279,81 @@ export default function StudentDashboard() {
             .bottom-grid {
               grid-template-columns: 1fr;
             }
+            .main-content {
+              padding: 24px 20px;
+            }
+            .event-row,
+            .event-info {
+              min-width: 0;
+            }
+            .event-row {
+              flex-wrap: wrap;
+            }
+            .event-info {
+              flex: 1 1 calc(100% - 60px);
+            }
+            .modal-backdrop {
+              align-items: flex-start;
+              overflow-y: auto;
+            }
+            .modal-card {
+              max-height: calc(100vh - 32px);
+              overflow-y: auto;
+              margin: auto;
+            }
+          }
+          @media (max-width: 425px) {
+            .main-content {
+              padding: 20px 14px;
+            }
+            .profile-grid {
+              grid-template-columns: 1fr;
+            }
+            .header {
+              align-items: flex-start;
+            }
+            .header-title {
+              font-size: 24px;
+            }
+            .event-row > div:last-child {
+              width: 100%;
+              flex-wrap: wrap;
+            }
+            .register-btn {
+              min-height: 44px;
+            }
+            .modal-card {
+              padding: 18px;
+            }
           }
         `
       }} />
 
       <div className="app-shell">
         {/* Sidebar */}
-        <aside className="sidebar" aria-label="Main navigation">
+        <aside className={`sidebar${mobileMenuOpen ? ' mobile-open' : ''}`} aria-label="Main navigation">
           <div className="logo">
             <div className="logo-icon">✨</div>
             <div className="logo-text">
               <p>Campus Collective</p>
               <h3>Cultural<br/>Committee</h3>
             </div>
+            <button
+              type="button"
+              className="mobile-menu-toggle"
+              aria-label={mobileMenuOpen ? 'Close dashboard navigation' : 'Open dashboard navigation'}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((open) => !open)}
+            >
+              {mobileMenuOpen ? '×' : '☰'}
+            </button>
           </div>
 
           <nav className="nav" aria-label="Dashboard sections">
-            <button className="nav-item active" onClick={() => scrollToSection('profile')}>📊 Dashboard</button>
-            <button className="nav-item" onClick={() => scrollToSection('events')}>📅 Events</button>
-            <button className="nav-item" onClick={() => scrollToSection('certificates')}>🏆 Certificates</button>
-            <button className="nav-item" onClick={() => scrollToSection('notices')}>🔔 Notices</button>
+            <button className="nav-item active" onClick={() => { scrollToSection('profile'); setMobileMenuOpen(false); }}>📊 Dashboard</button>
+            <button className="nav-item" onClick={() => { scrollToSection('events'); setMobileMenuOpen(false); }}>📅 Events</button>
+            <button className="nav-item" onClick={() => { scrollToSection('certificates'); setMobileMenuOpen(false); }}>🏆 Certificates</button>
+            <button className="nav-item" onClick={() => { scrollToSection('notices'); setMobileMenuOpen(false); }}>🔔 Notices</button>
           </nav>
 
           <div className="user-card">

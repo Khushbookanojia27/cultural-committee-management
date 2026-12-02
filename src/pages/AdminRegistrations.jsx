@@ -298,14 +298,14 @@ function AdminRegistrations() {
     <div className="min-h-screen bg-[#F8F9FC]">
       <Navbar />
 
-      <main className="max-w-7xl mx-auto px-6 py-10">
+      <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-10">
         {/* HEADER */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
             <p className="text-[#F5B800] font-semibold uppercase tracking-wide">
               Administrator
             </p>
-            <h1 className="text-4xl font-bold text-[#12192F] mt-1">
+            <h1 className="text-3xl font-bold text-[#12192F] mt-1 sm:text-4xl">
               Event Registrations
             </h1>
             <p className="text-gray-500 mt-2">
@@ -404,7 +404,7 @@ function AdminRegistrations() {
 
         {/* REGISTRATIONS TABLE */}
         <div className="bg-white rounded-2xl shadow border border-gray-200 overflow-hidden">
-          <div className="p-5 border-b flex justify-between items-center">
+          <div className="p-4 border-b flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center sm:p-5">
             <h2 className="text-xl font-bold text-[#12192F]">
               Registrations List ({filteredRegistrations.length})
             </h2>

@@ -151,14 +151,14 @@ function Reports() {
     <div className="min-h-screen bg-[#F8F9FC]">
       <Navbar />
 
-      <main className="max-w-7xl mx-auto px-6 py-10">
+      <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-10">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
             <p className="text-[#F5B800] font-semibold uppercase tracking-wide">
               Administrator
             </p>
-            <h1 className="text-4xl font-bold text-[#12192F] mt-1">
+            <h1 className="text-3xl font-bold text-[#12192F] mt-1 sm:text-4xl">
               Cultural Reports & Analytics
             </h1>
             <p className="text-gray-500 mt-2">
@@ -166,7 +166,7 @@ function Reports() {
             </p>
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <button
               onClick={exportSummaryExcel}
               className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-xl font-bold transition text-sm flex items-center gap-2 shadow"

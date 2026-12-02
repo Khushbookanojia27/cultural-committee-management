@@ -265,7 +265,7 @@ function Events() {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-[#10162E] py-16 px-6">
+      <main className="min-h-screen bg-[#10162E] py-10 px-4 sm:px-6 sm:py-16">
         <div className="max-w-7xl mx-auto">
           {/* Heading */}
           <div className="text-center mb-12">
@@ -273,7 +273,7 @@ function Events() {
               Cultural Committee
             </p>
 
-            <h1 className="text-5xl font-bold text-white mt-2">
+            <h1 className="text-3xl font-bold text-white mt-2 sm:text-5xl">
               Upcoming Events
             </h1>
 
@@ -286,8 +286,8 @@ function Events() {
 
           {/* ================= ADMIN PANEL ================= */}
           {isAdmin && (
-            <div className="bg-[#08162E] border border-[#F5B800] rounded-2xl p-6 mb-12">
-              <h2 className="text-2xl text-white font-bold mb-6">
+            <div className="bg-[#08162E] border border-[#F5B800] rounded-2xl p-4 mb-12 sm:p-6">
+              <h2 className="text-xl text-white font-bold mb-6 sm:text-2xl">
                 Add New Event
               </h2>
 
@@ -422,7 +422,7 @@ function Events() {
 
           {/* ================= SEARCH & FILTERS ================= */}
           <div className="mb-10 space-y-4">
-            <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
+            <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
               <input
                 type="text"
                 placeholder="🔍 Search events by name, venue, or details..."
@@ -431,7 +431,7 @@ function Events() {
                 className="w-full md:max-w-md p-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-[#F5B800]"
               />
 
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setStatusFilter("All")}
                   className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
@@ -535,7 +535,7 @@ function Events() {
 
                       <div className="p-5">
                         <div className="flex justify-between items-start">
-                          <h2 className="text-white text-2xl font-bold">
+                          <h2 className="text-white text-xl font-bold sm:text-2xl">
                             {event.title}
                           </h2>
                         </div>

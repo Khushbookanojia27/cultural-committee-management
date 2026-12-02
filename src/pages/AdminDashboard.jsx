@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   getCurrentUser,
@@ -14,6 +14,8 @@ import {
 function AdminDashboard() {
   const navigate = useNavigate();
   const [currentUser, setCurrentUser] = useState(() => getCurrentUser());
+  const isAuthenticated = Boolean(currentUser);
+  const currentUserRole = currentUser?.role;
 
   /* =========================
       STATES
@@ -38,7 +40,7 @@ function AdminDashboard() {
   });
   const [modalMsg, setModalMsg] = useState({ type: "", text: "" });
 
-  const loadDashboard = async () => {
+  const loadDashboard = useCallback(async () => {
     try {
       const headers = getAuthHeaders();
 
@@ -66,25 +68,25 @@ function AdminDashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   /* =========================
       AUTH CHECK
   ========================= */
 
   useEffect(() => {
-    if (!currentUser) {
+    if (!isAuthenticated) {
       navigate("/login", { replace: true });
       return;
     }
 
-    if (currentUser.role !== "admin") {
+    if (currentUserRole !== "admin") {
       navigate("/student-dashboard", { replace: true });
       return;
     }
 
     Promise.resolve().then(loadDashboard);
-  }, [currentUser?.id, currentUser?.role, navigate]);
+  }, [isAuthenticated, currentUserRole, loadDashboard, navigate]);
 
   /* =========================
       LOGOUT
@@ -237,9 +239,9 @@ function AdminDashboard() {
     <div className="min-h-screen bg-[#F8F9FC]">
       {/* ================= HEADER ================= */}
       <header className="bg-[#12192F] text-white shadow-lg">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center flex-wrap gap-4">
+        <div className="max-w-7xl mx-auto px-4 py-4 sm:px-6 sm:py-5 flex justify-between items-center flex-wrap gap-4">
           <div>
-            <Link to="/" className="text-3xl font-bold text-[#F5B800]">
+            <Link to="/" className="text-2xl font-bold text-[#F5B800] sm:text-3xl">
               Cultural Committee
             </Link>
             <p className="text-gray-300 mt-1">Administrator Dashboard</p>
@@ -280,9 +282,9 @@ function AdminDashboard() {
       </header>
 
       {/* ================= MAIN ================= */}
-      <main className="max-w-7xl mx-auto px-6 py-10">
+      <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-10">
         <div className="mb-10">
-          <h1 className="text-4xl font-bold text-[#12192F]">
+          <h1 className="text-3xl font-bold text-[#12192F] sm:text-4xl">
             Welcome, {currentUser?.name}
           </h1>
           <p className="text-gray-500 mt-2">

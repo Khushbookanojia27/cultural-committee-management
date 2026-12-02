@@ -320,9 +320,9 @@
   bottom: 0;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 800px) {
   .certificate-sheet {
-    min-height: 520px;
+    min-height: 560px;
     border-width: 8px;
   }
 
@@ -385,6 +385,140 @@
   }
 }
 
+@media (max-width: 520px) {
+  .certificate-sheet {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .certificate-content {
+    height: auto;
+    min-height: 700px;
+    padding: 25px 58px 24px 22px;
+  }
+
+  .certificate-header {
+    gap: 9px;
+  }
+
+  .certificate-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .certificate-kicker {
+    font-size: 9px;
+  }
+
+  .certificate-college {
+    font-size: 11px;
+  }
+
+  .certificate-heading-block {
+    margin-top: 24px;
+  }
+
+  .certificate-heading-block h1 {
+    font-size: 18px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+  }
+
+  .certificate-copy {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .certificate-copy h2 {
+    font-size: 23px;
+  }
+
+  .certificate-copy strong {
+    font-size: 17px;
+  }
+
+  .certificate-meta {
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 20px;
+    font-size: 9px;
+  }
+
+  .certificate-footer {
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .certificate-signature {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .certificate-signature b {
+    font-size: 10px;
+  }
+
+  .certificate-seal {
+    width: 52px;
+    height: 52px;
+    border-width: 5px;
+  }
+
+  .certificate-seal b {
+    font-size: 15px;
+  }
+
+  .certificate-ribbon {
+    right: 14px;
+    width: 46px;
+  }
+
+  .certificate-ribbon-line {
+    left: 8px;
+  }
+
+  .certificate-ribbon-line-second {
+    right: 8px;
+    left: auto;
+  }
+
+  .certificate-medallion {
+    right: 4px;
+    width: 34px;
+    height: 34px;
+    border-width: 4px;
+  }
+
+  .certificate-medallion-mark {
+    font-size: 9px;
+  }
+
+  .certificate-corner {
+    width: 17px;
+    height: 17px;
+  }
+
+  .certificate-corner-top-left,
+  .certificate-corner-bottom-left {
+    left: 17px;
+  }
+
+  .certificate-corner-top-right,
+  .certificate-corner-bottom-right {
+    right: 17px;
+  }
+
+  .certificate-corner-top-left,
+  .certificate-corner-top-right {
+    top: 17px;
+  }
+
+  .certificate-corner-bottom-left,
+  .certificate-corner-bottom-right {
+    bottom: 17px;
+  }
+}
+
 @media print {
   @page {
     size: A4 landscape;
@@ -422,5 +556,11 @@
     height: 210mm;
     min-height: 0;
     box-shadow: none;
+  }
+
+  .certificate-content {
+    height: 100%;
+    min-height: 0;
+    padding: 43px 205px 38px 72px;
   }
 }

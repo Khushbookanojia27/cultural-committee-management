@@ -64,13 +64,13 @@ function Login() {
     <>
       <Navbar />
 
-      <div className="min-h-screen bg-[#10162E] flex items-center justify-center px-6 py-16">
+      <div className="min-h-screen bg-[#10162E] flex items-center justify-center px-4 py-10 sm:px-6 sm:py-16">
 
-        <div className="bg-white rounded-2xl shadow-2xl border-2 border-[#F5B800] p-8 w-full max-w-md">
+        <div className="bg-white rounded-2xl shadow-2xl border-2 border-[#F5B800] p-5 sm:p-8 w-full max-w-md">
 
           <div className="text-center mb-8">
 
-            <h1 className="text-3xl font-bold text-[#10162E]">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#10162E]">
               Welcome Back
             </h1>
 

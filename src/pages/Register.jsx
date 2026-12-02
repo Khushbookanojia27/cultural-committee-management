@@ -61,9 +61,9 @@ function Register() {
     <>
       <Navbar />
 
-      <div className="min-h-screen flex items-center justify-center bg-[#10162E] px-6 py-16">
+      <div className="min-h-screen flex items-center justify-center bg-[#10162E] px-4 py-10 sm:px-6 sm:py-16">
 
-        <div className="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-lg border-2 border-[#F5B800]">
+        <div className="bg-white shadow-2xl rounded-2xl p-5 sm:p-8 w-full max-w-lg border-2 border-[#F5B800]">
 
           <div className="text-center mb-8">
 
@@ -71,7 +71,7 @@ function Register() {
               Cultural Committee
             </p>
 
-            <h2 className="text-3xl font-bold text-[#10162E]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#10162E]">
               Create Your Account
             </h2>
 

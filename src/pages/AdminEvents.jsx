@@ -287,14 +287,14 @@ function AdminEvents() {
     <div className="min-h-screen bg-[#F8F9FC]">
       <Navbar />
 
-      <main className="max-w-7xl mx-auto px-6 py-10">
+      <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-10">
         {/* HEADER */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
             <p className="text-[#F5B800] font-semibold uppercase tracking-wide">
               Administrator
             </p>
-            <h1 className="text-4xl font-bold text-[#12192F] mt-1">
+            <h1 className="text-3xl font-bold text-[#12192F] mt-1 sm:text-4xl">
               Manage Events
             </h1>
             <p className="text-gray-500 mt-2">
@@ -302,7 +302,7 @@ function AdminEvents() {
             </p>
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <button
               onClick={() => {
                 resetForm();
@@ -333,7 +333,7 @@ function AdminEvents() {
         {events.length === 0 ? (
           <div className="bg-white rounded-2xl shadow border border-gray-200 p-10 text-center">
             <div className="text-5xl mb-4">🎭</div>
-            <h2 className="text-2xl font-bold text-[#12192F]">
+            <h2 className="text-xl font-bold text-[#12192F] sm:text-2xl">
               No Events Found
             </h2>
             <p className="text-gray-500 mt-2">
